@@ -31,8 +31,8 @@ img { max-width: 100%; }
   --line-2: rgba(241, 237, 230, 0.18);
   --text: #f2eee7;
   --soft: #d8d2c8;
-  --muted: #958f86;
-  --faint: #5f5a54;
+  --muted: #aaa399;
+  --faint: #968f85;
   --gold: #e3bc72;
   --c: #e3bc72;
   --colL: 250px;
@@ -60,7 +60,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
   background: linear-gradient(90deg, rgba(10,9,8,0.55) 0%, rgba(10,9,8,0.3) 60%, rgba(10,9,8,0) 100%); }
 .hint {
   position: fixed; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 72px); left: calc(var(--colL) + (100% - var(--colL) - var(--colR)) / 2); transform: translateX(-50%);
-  font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #5a554f; white-space: nowrap; pointer-events: none; transition: opacity .6s;
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #968f85; white-space: nowrap; pointer-events: none; transition: opacity .6s;
 }
 .hint.gone { opacity: 0; }
 .modes { position: fixed; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 28px); left: calc(var(--colL) + (100% - var(--colL) - var(--colR)) / 2); transform: translateX(-50%);
@@ -89,7 +89,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .mark:hover .en, .mark.alt .en { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
 .mark:hover .hi, .mark.alt .hi { opacity: 1; transform: none; filter: none; }
 .groups { display: flex; flex-direction: column; gap: 30px; }
-.group h3 { margin: 0 0 8px; font-family: var(--f-mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.18em; text-transform: uppercase; color: #4f4a44; }
+.group h3 { margin: 0 0 8px; font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #968f85; }
 .item {
   position: relative; display: block; width: 100%; text-align: left; background: none; border: 0; padding: 4px 0;
   color: #706a62; font-family: var(--f-serif); font-size: 22px; line-height: 1.2;
@@ -102,21 +102,21 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .item[aria-current="true"] { color: var(--text); font-style: italic; transform: translateX(6px); }
 .item[aria-current="true"]::before { transform: scaleX(1); }
 .socials { display: grid; gap: 9px; }
-.socials a { display: flex; justify-content: space-between; align-items: center; max-width: 150px; color: #7c766d; text-decoration: none; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; transition: color .25s, transform .3s; }
+.socials a { display: flex; justify-content: space-between; align-items: center; max-width: 150px; color: #aaa399; text-decoration: none; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; transition: color .25s, transform .3s; }
 .socials a i { font-style: normal; opacity: 0; transform: translate(-4px, 4px); transition: opacity .25s, transform .3s; }
 .socials a:nth-child(1) { color: #e3bc72; } .socials a:nth-child(2) { color: #6db3f2; } .socials a:nth-child(3) { color: #f2eee7; } .socials a:nth-child(4) { color: #ff7ab6; }
 .socials a i { color: inherit; }
 .socials a:hover { filter: brightness(1.2); transform: translateX(3px); }
 .socials a:hover i { opacity: 1; transform: none; }
-.visits { margin-top: 18px; display: flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.08em; color: #7c766d; animation: slideVisits .9s cubic-bezier(.2,.7,.2,1) 1s both; }
+.visits { margin-top: 18px; display: flex; align-items: center; gap: 7px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.08em; color: #aaa399; animation: slideVisits .9s cubic-bezier(.2,.7,.2,1) 1s both; }
 .visits i { width: 5px; height: 5px; border-radius: 50%; background: var(--c); transition: background .5s; }
 .visits b { font-weight: 400; color: var(--text); font-variant-numeric: tabular-nums; }
 @keyframes slideVisits { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
-.keys { margin-top: 10px; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #46423d; }
+.keys { margin-top: 10px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #8a8379; }
 
 *, *::before, *::after { text-transform: lowercase !important; }
 
-.m-foot { display: none; position: relative; z-index: 1; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin: 0 16px; padding: 18px 0 calc(env(safe-area-inset-bottom, 0px) + 26px); border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 11px; color: #7c766d; }
+.m-foot { display: none; position: relative; z-index: 1; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin: 0 16px; padding: 18px 0 calc(env(safe-area-inset-bottom, 0px) + 26px); border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 11px; color: #aaa399; }
 .m-foot b { font-weight: 400; color: var(--text); font-variant-numeric: tabular-nums; }
 .m-foot div { display: flex; gap: 14px; }
 .m-foot a { color: #9b958c; text-decoration: none; }
@@ -130,7 +130,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .panel-inner.enter > *:nth-child(4) { animation-delay: .15s; } .panel-inner.enter > *:nth-child(5) { animation-delay: .2s; }
 .panel-inner.enter > *:nth-child(6) { animation-delay: .25s; } .panel-inner.enter > *:nth-child(n+7) { animation-delay: .3s; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.kicker { display: flex; justify-content: space-between; gap: 12px; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.kicker { display: flex; justify-content: space-between; gap: 12px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
 .kicker b { font-weight: 400; color: var(--c); transition: color .5s; }
 .panel h1 { margin: -6px 0 0; font-family: var(--f-serif); font-weight: 400; font-size: clamp(48px, 4.8vw, 70px); line-height: 0.9; letter-spacing: -0.028em; text-wrap: balance; }
 .role { margin: -10px 0 0; font-size: 13.5px; color: var(--muted); }
@@ -143,7 +143,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .award-place { font-family: var(--f-serif); font-size: 60px; line-height: 0.8; color: var(--gold); letter-spacing: -0.03em; }
 .award-place sup { font-size: 0.38em; vertical-align: top; position: relative; top: 0.18em; margin-left: 1px; font-style: italic; }
 .award b { display: block; font-weight: 500; font-size: 15.5px; }
-.award span { display: block; margin-top: 3px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #b9a580; }
+.award span { display: block; margin-top: 3px; font-family: var(--f-mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #b9a580; }
 
 .stats { display: grid; grid-template-columns: repeat(var(--k, 3), minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .stat { padding: 14px 10px 13px 0; min-width: 0; }
@@ -153,15 +153,16 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .stats.one .stat { display: flex; align-items: baseline; gap: 12px; }
 .stats.one .stat span { margin: 0; font-size: 13.5px; }
 
-.label { margin: 4px 0 -12px; font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+.label { margin: 4px 0 -12px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
 .problem { margin: 0; font-family: var(--f-serif); font-style: italic; font-size: 21px; line-height: 1.35; color: #cbc4b9; text-wrap: pretty; }
+.mine { margin: 0; color: var(--soft); font-size: 14.5px; line-height: 1.55; }
 .did { list-style: none; margin: 0; padding: 0; display: grid; }
 .did li { display: grid; grid-template-columns: 86px minmax(0, 1fr); gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .did li:first-child { border-top: 1px solid var(--line); }
 .did strong { font-family: var(--f-serif); font-weight: 400; font-size: 23px; line-height: 1.05; color: var(--c); transition: color .5s; }
 .did span { color: var(--soft); font-size: 14px; line-height: 1.55; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tags span { font-family: var(--f-mono); font-size: 10.5px; color: #a49d93; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+.tags span { font-family: var(--f-mono); font-size: 11.5px; color: #a49d93; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
 .note { margin: 0; font-size: 13px; color: var(--muted); font-style: italic; }
 
 /* action buttons (project links) */
@@ -169,7 +170,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .act { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 14px 13px 20px; border-radius: 16px; text-decoration: none;
   border: 1px solid var(--line-2); background: rgba(255,255,255,0.015); transition: border-color .3s, background .3s, transform .35s cubic-bezier(.2,.7,.2,1); }
 .act b { display: block; font-family: var(--f-serif); font-weight: 400; font-size: 22px; line-height: 1.05; }
-.act small { display: block; margin-top: 3px; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.act small { overflow-wrap: anywhere; display: block; margin-top: 3px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .act .ring { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line-2); font-size: 13px; transition: transform .4s cubic-bezier(.2,.7,.2,1), background .3s, color .3s, border-color .3s; }
 .act:hover { border-color: color-mix(in srgb, var(--c) 60%, transparent); transform: translateY(-1px); }
 .act:hover .ring { transform: rotate(45deg); background: var(--c); color: var(--bg); border-color: var(--c); }
@@ -185,7 +186,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .tile-ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,0.06); color: var(--text); transition: background .35s, color .35s, transform .4s cubic-bezier(.2,.7,.2,1); }
 .tile-ico svg { width: 21px; height: 21px; display: block; }
 .tile b { display: block; font-family: var(--f-serif); font-weight: 400; font-size: 23px; line-height: 1; }
-.tile small { display: block; margin-top: 5px; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.02em; color: var(--muted); overflow-wrap: anywhere; }
+.tile small { display: block; margin-top: 5px; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.02em; color: var(--muted); overflow-wrap: anywhere; }
 .tile > i { position: absolute; top: 15px; right: 15px; font-style: normal; font-size: 13px; color: var(--faint); transition: transform .35s cubic-bezier(.2,.7,.2,1), color .3s; }
 .tile:hover { border-color: color-mix(in srgb, var(--b) 65%, transparent); transform: translateY(-3px); }
 .tile:hover::before { opacity: 0.38; }
@@ -202,9 +203,9 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .copy:hover { background: var(--c); color: var(--bg); border-color: var(--c); }
 
 /* about rows */
-.rows { margin: 0; display: grid; grid-template-columns: 90px minmax(0, 1fr); border-top: 1px solid var(--line); }
+.rows { margin: 0; display: grid; grid-template-columns: 112px minmax(0, 1fr); border-top: 1px solid var(--line); }
 .rows dt, .rows dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--line); }
-.rows dt { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); padding-top: 18px; }
+.rows dt { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); padding-top: 18px; }
 .rows dd { font-size: 15px; line-height: 1.45; }
 .rows dd small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
 .uni { display: grid; gap: 12px; }
@@ -220,10 +221,10 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 
 /* resume sheet */
 .sheet { display: grid; gap: 20px; }
-.sheet h4 { margin: 0 0 8px; font-family: var(--f-mono); font-weight: 400; font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); transition: color .5s; }
+.sheet h4 { margin: 0 0 8px; font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c); transition: color .5s; }
 .entry { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 14px; padding: 11px 0; border-top: 1px solid var(--line); }
 .entry b { font-family: var(--f-serif); font-weight: 400; font-size: 20px; line-height: 1.15; }
-.entry time { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); padding-top: 4px; }
+.entry time { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); padding-top: 4px; }
 .entry span { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 .entry span strong { color: var(--gold); font-weight: 500; }
 
@@ -244,7 +245,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .win-lines span:nth-child(2) { width: 78%; } .win-lines span:nth-child(3) { width: 52%; }
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .rec-meta { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 9px; font-size: 12.5px; color: var(--muted); }
-.rec-meta em { font-style: normal; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.rec-meta em { white-space: nowrap; font-style: normal; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .modal { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: rgba(6,5,4,0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   padding: calc(env(safe-area-inset-top, 0px) + 20px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) max(16px, env(safe-area-inset-left, 0px)); }
 .modal-card { width: min(900px, 100%); }
@@ -261,9 +262,9 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 @media (min-width: 861px) {
   :root { --colL: 270px; }
   .mark { font-size: 34px; } .mark .hi { font-size: 33px; }
-  .group h3 { font-size: 10.5px; }
+  .group h3 { font-size: 11.5px; }
   .item { font-size: 25px; }
-  .socials a { font-size: 12px; max-width: 165px; } .visits { font-size: 12px; } .keys { font-size: 10.5px; }
+  .socials a { font-size: 12px; max-width: 165px; } .visits { font-size: 12px; } .keys { font-size: 11.5px; }
 }
 @media (min-width: 861px) and (max-height: 840px) {
   .index { padding-top: 22px; padding-bottom: 18px; gap: 14px; }
@@ -369,7 +370,7 @@ var TILES = [
 var ITEMS = [
   { key: "me", group: null, label: "Me", kicker: "About", date: "", color: "#e3bc72",
     title: "Eeshan Agarwal",
-    pitch: "First-year at Western. I mostly write software, and right now I'm trying to build a robotic arm.",
+    pitch: "First-year at Western. I mostly write software, and I like hackathons where I get to mess with hardware too.",
     about: true },
 
   { key: "odte", group: "Experience", label: "0DTE Options", kicker: "Experience", date: "2026 – now", color: "#b9a2ff",
@@ -406,21 +407,23 @@ var ITEMS = [
           ["Rival", "The second laptop tracks the other player's hands. They close a fist to grab an obstacle, carry it to a low, mid or high spot, and let go to place it."],
           ["Lag", "The runner's tracking runs on the same laptop as the game, so dodging never waits on the network. Only the obstacle placements go over the WebSocket."],
           ["Game", "Made in Ursina, which runs on Panda3D. 100 coins buys you a 2-second shield."]],
+    mine: "The rival's side: the hand tracking, the grab-and-drop controls, and sending obstacles to the other laptop.",
     tags: ["Python", "MediaPipe Pose", "MediaPipe Hands", "WebSocket", "Ursina", "Panda3D"],
     grad: "linear-gradient(135deg, #6b5bff, #ff5fa2 60%, #1a1240)" },
 
-  { key: "cardiq", group: "Projects", label: "CardIQ", kicker: "Project", date: "2026", color: "#ffb35c",
-    title: "CardIQ",
-    pitch: "Tells you which Canadian credit card pays you the most for the way you spend.",
-    stats: [["30+", "cards scored"], ["7", "spending categories"], ["Top 3", "picks per person"]],
-    actions: [["Try it live", "cardiq.fly.dev", "https://cardiq.fly.dev"], ["View the code", "github.com/eesh4n/cc_optimizer", "https://github.com/eesh4n/cc_optimizer"]],
-    problem: "Most Canadian card comparison sites make their money from affiliate links. CardIQ has none, so nobody pays to rank higher.",
-    how: [["Filter", "It drops the cards you can't get or don't want, based on credit score, income, annual fee, card network and insurance."],
-          ["Rewards", "It works out what you'd earn across 7 spending categories, including the caps most cards have."],
-          ["Points", "Points are worth more or less depending on whether you'd use the program's best redemptions."],
-          ["Top 3", "It subtracts fees and interest, adds the perks, and shows your top 3 in dollars per month. Free, no sign-up."]],
-    tags: ["Python", "Django", "PostgreSQL", "Gunicorn", "WhiteNoise", "Cloudflare R2", "Sentry", "Docker", "Fly.io"],
-    grad: "linear-gradient(135deg, #7ff0e0, #f4e7ff 55%, #ffd1e8)" },
+  { key: "whackafly", group: "Projects", label: "Whack-A-Fly", kicker: "Hackathon project", date: "2026", color: "#62c8ff",
+    title: "Whack-A-Fly",
+    award: { place: "3", suf: "rd", title: "Runner-Up, Best Hardware Prototype", sub: "Hack Western 13 · PCBWay prize" },
+    pitch: "You swing a real fly swatter at a virtual fly in a 3D scan of your own room. The fly dodges using part of a real fruit fly's brain.",
+    actions: [["See it on Devpost", "devpost.com/software/whack-a-fly", "https://devpost.com/software/whack-a-fly"], ["View the code", "github.com/KevinHill14/WhackAFly", "https://github.com/KevinHill14/WhackAFly"]],
+    problem: "Scientists have mapped every neuron in a fruit fly's brain. We copied the part that makes it dodge, then tried to hit it.",
+    how: [["Room", "Scan your room with a LiDAR iPhone. The game rebuilds it in Unity with the lights off, and you get 60 seconds to find the fly."],
+          ["Swatter", "It's an actual fly swatter with an ESP32 and a motion sensor on it. A small model on a Raspberry Pi decides what counts as a swing."],
+          ["Brain", "1,392 neurons, wired like the real ones, run on the same Pi. They usually decide whether to jump, and which way, in about 20 ms."],
+          ["Faking it", "Fake a few swings and the fly reacts less, so your real one has a better shot. Leave it alone for a few seconds and it recovers."]],
+    mine: "The fly's brain and hearing, the tool we used to record swings and train the model, the leaderboard, the sound effects, and two of the room themes. There were four of us.",
+    tags: ["Python", "NumPy", "Unity", "C#", "ESP32", "Raspberry Pi", "QNX", "TensorFlow Lite", "WebSocket"],
+    grad: "linear-gradient(135deg, #0d3b5c, #62c8ff 55%, #b6e36a)" },
 
   { key: "calmpost", group: "Projects", label: "Calmpost", kicker: "Hackathon project", date: "2026", color: "#9be070",
     title: "Calmpost",
@@ -431,6 +434,7 @@ var ITEMS = [
           ["Camera", "When something drops in, a webcam takes a picture and Gemini says what it is. That's how it catches things like plastic."],
           ["App", "Built in Flutter. Every drop gets marked on the sensor chart, so you can see what went in and what the bin did after."],
           ["Rewards", "You earn rewards for composting. There's also a five-page tutorial for people who've never done it."]],
+    mine: "The camera service that spots each drop and asks Gemini what it is, plus the chart markers, rewards inbox and tutorial in the app. I also helped wire and calibrate the sensors. There were four of us.",
     tags: ["Arduino", "C++", "Python", "Gemini API", "Flutter", "Riverpod"],
     actions: [["See it on Devpost", "devpost.com/software/calmpost-v2hqgr", "https://devpost.com/software/calmpost-v2hqgr"]],
     grad: "linear-gradient(135deg, #2f6b3a, #9be070 55%, #f2e6b8)" },
@@ -445,7 +449,7 @@ var ITEMS = [
     contact: true }
 ];
 var BY = {}; ITEMS.forEach(function (it) { BY[it.key] = it; });
-ITEMS = ["me", "odte", "rivalruns", "sentiment", "calmpost", "cardiq", "resume", "contact"].map(function (k) { return BY[k]; });
+ITEMS = ["me", "odte", "whackafly", "rivalruns", "sentiment", "calmpost", "resume", "contact"].map(function (k) { return BY[k]; });
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 function rich(s) { return esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>"); }
@@ -469,7 +473,7 @@ var groupsEl = document.getElementById("groups"), buttons = {};
 
 /* ================= panel ================= */
 var panel = document.getElementById("panel"), modal = document.getElementById("modal");
-var REC_CAP = {odte: 'How the data pipeline works. I\'m keeping the results private.', sentiment: 'Real theses, recorded on my laptop.', rivalruns: 'The real game, but in keyboard demo mode with scripted obstacles.', cardiq: 'The real scoring, with a made-up spending profile.', calmpost: "Screens from our app."};
+var REC_CAP = {odte: 'How the data pipeline works. I\'m keeping the results private.', sentiment: 'Real theses, recorded on my laptop.', rivalruns: 'The real game, but in keyboard demo mode with scripted obstacles.', whackafly: 'One of my teammates playing it at Hack Western.', calmpost: "Screens from our app."};
 function recCard(it) {
   return '<div class="rec-frame" style="--grad:' + it.grad + '"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div>' +
     '<video class="win-video" src="assets/rec/' + it.key + '.mp4" muted loop autoplay playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1" style="pointer-events:none" aria-label="' + esc(it.title) + ' recording"></video></div></div>';
@@ -482,7 +486,6 @@ function aboutBody() {
   return '<dl class="rows">' +
     '<dt>Studying</dt><dd><div class="uni"><div class="uni-logos"><a href="' + UWO + '" target="_blank" rel="noopener" aria-label="Western University website"><img src="assets/western-crop.png" alt="Western University"></a><a href="' + IVEY + '" target="_blank" rel="noopener" aria-label="Ivey Business School website"><img src="assets/ivey.png" alt="Ivey Business School"></a></div><div>engineering + <a class="inlink" href="' + IVEY + '" target="_blank" rel="noopener">ivey hba</a> @ <a class="inlink" href="' + UWO + '" target="_blank" rel="noopener">western university</a></div></div></dd>' +
     '<dt>Looking for</dt><dd><span class="dot"></span>A summer 2027 internship<small>Software, quant or fintech</small></dd>' +
-    '<dt>Building</dt><dd>A robotic arm</dd>' +
     '<dt>Posting</dt><dd>My builds, on <a class="inlink" href="' + IG + '" target="_blank" rel="noopener">Instagram<i>↗</i></a> and <a class="inlink" href="' + LI + '" target="_blank" rel="noopener">LinkedIn<i>↗</i></a></dd>' +
     '</dl>' + tiles() + emailRow();
 }
@@ -498,6 +501,7 @@ function render(it) {
   if (it.actions) h += '<div class="actions">' + it.actions.map(function (a, i) { return '<a class="act' + (i ? '' : ' primary') + '" href="' + esc(a[2]) + '" target="_blank" rel="noopener"><span><b>' + esc(a[0]) + '</b><small>' + esc(a[1]) + '</small></span><span class="ring">↗</span></a>'; }).join("") + '</div>';
   if (it.problem) h += '<p class="label">Why</p><p class="problem">' + esc(it.problem) + '</p>';
   if (it.how) h += '<p class="label">How it works</p><ul class="did">' + it.how.map(function (d) { return '<li><strong>' + esc(d[0]) + '</strong><span>' + esc(d[1]) + '</span></li>'; }).join("") + '</ul>';
+  if (it.mine) h += '<p class="label">My part</p><p class="mine">' + esc(it.mine) + '</p>';
   if (it.grad) h += '<button class="rec" type="button" data-expand>' + recCard(it) + '<div class="rec-meta"><span>' + esc(REC_CAP[it.key]) + '</span><em>Expand ↗</em></div></button>';
   if (it.tags) h += '<p class="label">Built with</p><div class="tags">' + it.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join("") + '</div>';
   if (it.note) h += '<p class="note">' + esc(it.note) + '</p>';
@@ -573,7 +577,7 @@ function rotZ(a) { var ax = new THREE.Vector3(0, 0, 1); return function (v) { v.
 function shift(x, y, z) { return function (v) { v.x += x; v.y += y; v.z += z; }; }
 
 /* Each generator tags its particles; the shader uses mode + tag to run that sculpture's idle animation. */
-var MODE = { me: 0, sentiment: 1, odte: 2, rivalruns: 3, cardiq: 4, calmpost: 5, resume: 6, contact: 7 };
+var MODE = { me: 0, sentiment: 1, odte: 2, rivalruns: 3, whackafly: 4, calmpost: 5, resume: 6, contact: 7 };
 var GEN = {
   sentiment: function (b) {
     var up = hex("#4fe0a0"), down = hex("#ff5a78"), mid = hex("#f2cf6a"), rows = 15, per = Math.floor(b.n * 0.84 / rows);
@@ -645,27 +649,45 @@ var GEN = {
     for (g = 0; g < b.n * 0.02; g++) { var ca = Math.random() * 6.283, cr = 2.2 * Math.sqrt(Math.random()); b.put(26 + Math.cos(ca) * cr, 14 + Math.sin(ca) * cr, rnd(-0.6, 0.6), cam, 6); }
     b.xform(0, shift(4, -1, 0));
   },
-  cardiq: function (b) {
-    var pals = [["#e9e4da", "#8d867b"], ["#f2cf6a", "#e0703c"], ["#7ff0e0", "#4a7bff"], ["#c3a6ff", "#ff7ad9"], ["#ffb35c", "#ff5f8f"]];
-    var W = 31, H = 19.5, R = 2.6;
-    pals.forEach(function (p, i) {
-      var start = b.i, front = i === pals.length - 1, n = Math.floor(b.n * (front ? 0.3 : 0.17)), c0 = hex(p[0]), c1 = hex(p[1]);
-      for (var j = 0; j < n; j++) {
-        var u = rnd(-W / 2, W / 2), v = rnd(-H / 2, H / 2);
-        var cx = Math.max(Math.abs(u) - (W / 2 - R), 0), cy = Math.max(Math.abs(v) - (H / 2 - R), 0); if (cx * cx + cy * cy > R * R) continue;
-        var c = mix(c0, c1, (u / W + 0.5) * 0.6 + (v / H + 0.5) * 0.4), edge = Math.abs(u) > W / 2 - 0.45 || Math.abs(v) > H / 2 - 0.45;
-        if (front) {
-          if (u > -12 && u < -6.5 && v > -1 && v < 3.6) c = hex("#f6dc8c");
-          else if (v > -6.2 && v < -4.8 && u > -12 && u < 12 && Math.floor((u + 12) / 1.3) % 5 !== 4) c = mix(c, [0.1, 0.06, 0.05], 0.8);
-          else if (v > 5 && v < 7 && u > -12 && u < -3) c = mix(c, [0.12, 0.08, 0.06], 0.75);
-        }
-        if (edge) c = mix(c, [1, 0.97, 0.9], 0.55);
-        b.put(u, v, rnd(-0.12, 0.12), front ? c : mix([0.04, 0.04, 0.04], c, 0.45 + i * 0.12), i);
+  whackafly: function (b) {
+    var body = hex("#2f6f94"), lit = hex("#9fe0ff"), wing = hex("#cfefff"), eye = hex("#ff4f3d"), green = hex("#b6e36a"), i, n;
+    /* tags: 0 body, 1-2 wings (fraction = distance from hinge), 3-4 swatter (fraction = distance up the handle) */
+    function blob(cx, cy, cz, rx, ry, rz, count, c0, c1, stripes) {
+      for (var k = 0; k < count; k++) {
+        var u = 2 * Math.random() - 1, a = Math.random() * 6.283, q = Math.sqrt(1 - u * u), nx = u, ny = q * Math.cos(a), nz = q * Math.sin(a);
+        var l = Math.max(0, ny * 0.7 + nz * 0.45 + 0.25), c = mix(mix(c0, [0, 0, 0], 0.45), c1, Math.min(1, l));
+        if (stripes && Math.floor((nx + 1) * 3.5) % 2) c = mix(c, [0.03, 0.06, 0.09], 0.6);
+        b.put(cx + nx * rx, cy + ny * ry, cz + nz * rz, c, 0);
       }
-      var ang = (-0.5 + i / (pals.length - 1)) * 0.95;
-      b.xform(start, shift(0, 15, 0)); b.xform(start, rotZ(-ang)); b.xform(start, shift(0, -17, i * 1.8));
+    }
+    n = b.n;
+    blob(-9, -1.2, 0, 9, 5.2, 5.4, n * 0.17, body, lit, true);
+    blob(2.5, 0.6, 0, 5.6, 5.2, 5, n * 0.12, body, lit, false);
+    blob(10, 0, 0, 3.4, 3.8, 4.4, n * 0.06, body, lit, false);
+    blob(11.2, 1, 3.4, 2.5, 3.1, 2.3, n * 0.055, eye, [1, 0.75, 0.6], false);
+    blob(11.2, 1, -3.4, 2.5, 3.1, 2.3, n * 0.035, eye, [1, 0.75, 0.6], false);
+    [1, -1].forEach(function (sd) {
+      for (i = 0; i < n * 0.11; i++) {
+        var t = Math.random(), w = 5.6 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.75)), 0.6), e = 2 * Math.random() - 1, vein = Math.abs(e) > 0.94 || Math.abs(e - 0.3) < 0.03 || Math.abs(e + 0.35) < 0.03;
+        var L = t * 23, ax = -0.72, ox = 1 + L * ax - e * w * 0.69, oz = sd * (2 + L * 0.69 + e * w * 0.72 * sd * sd);
+        b.put(ox, 5 + t * 5, oz, mix([0.02, 0.05, 0.07], wing, vein ? 0.95 : 0.36), 1 + t * 0.95);
+      }
+      for (var k = 0; k < 3; k++) for (i = 0; i < n * 0.012; i++) {
+        var h = Math.random(), hx = 5 - k * 3.6, out = (1.4 - k * 1.3), y, z, x;
+        if (h < 0.45) { var g = h / 0.45; x = hx + out * g * 2; y = -3 + g * 2.6; z = 3 + g * 6; } else { var f = (h - 0.45) / 0.55; x = hx + out * (2 + f * 2.4); y = -0.4 - f * 11; z = 9 + f * 3.5; }
+        b.put(x + rnd(-0.28, 0.28), y + rnd(-0.28, 0.28), sd * z + rnd(-0.28, 0.28), mix(body, lit, 0.35), 0);
+      }
     });
-    b.xform(0, rotX(-0.28)); b.xform(0, shift(0, 3, -4));
+    b.xform(0, rotY(-0.6)); b.xform(0, rotX(0.42)); b.xform(0, shift(-7, -6, 0));
+    var start = b.i, HW = 9, HH = 11;
+    while (b.left() > 0) {
+      var r = Math.random(), u, v, c = green;
+      if (r < 0.24) { v = rnd(0, 27); u = rnd(-0.55, 0.55); b.put(u, v, rnd(-0.5, 0.5), mix([0.5, 0.5, 0.5], [0.85, 0.85, 0.85], Math.random()), 3 + v / 49 * 0.95); continue; }
+      if (r < 0.5) { var a2 = Math.random() * 6.283, ca = Math.cos(a2), sa = Math.sin(a2); u = HW * Math.sign(ca) * Math.pow(Math.abs(ca), 0.55); v = HH * Math.sign(sa) * Math.pow(Math.abs(sa), 0.55); }
+      else { u = rnd(-HW, HW); v = rnd(-HH, HH); if (Math.random() < 0.5) u = Math.round(u / 2) * 2; else v = Math.round(v / 2) * 2; if (Math.pow(Math.abs(u) / HW, 3.6) + Math.pow(Math.abs(v) / HH, 3.6) > 1) continue; c = mix(green, [0, 0, 0], 0.25); }
+      b.put(u + rnd(-0.16, 0.16), 27 + HH + v, rnd(-0.3, 0.3), c, 3 + (27 + HH + v) / 49 * 0.95);
+    }
+    b.xform(start, rotY(0.35)); b.xform(start, rotZ(0.12)); b.xform(start, shift(26, -22, 2));
   },
   calmpost: function (b) {
     var dark = hex("#2a2d2b"), lite = hex("#a9b0aa"), i, a, y, r;
@@ -778,10 +800,18 @@ var VERT = [
   "    else if (aTag < 4.5) { d.x = (mod(p.x + 40.0 - T * 13.0, 70.0) - 40.0) - p.x; }",
   "    else if (aTag > 5.5) g = step(0.5, fract(T * 0.9)) * 0.9;",
   "  }",
-  /* CardIQ: the cards float and a light sheen crosses the front card */
+  /* Whack-A-Fly: one swat; the fly squishes, dips and floats back up */
   "  else if (uMode < 4.5) {",
-  "    d.y = sin(T * 1.1 + aTag * 0.9) * 0.9; d.z = cos(T * 0.9 + aTag * 1.3) * 0.7; d.x = sin(T * 0.7 + aTag) * 0.4;",
-  "    if (aTag > 3.5) g = exp(-pow((p.x + p.y * 0.6 - (mod(T * 14.0, 90.0) - 45.0)) / 2.4, 2.0)) * 0.9;",
+  "    float c4 = mod(T, 7.0); vec2 fc = vec2(-6.0, -6.0);",
+  "    float land = smoothstep(2.4, 2.9, c4); land = land * land * (1.0 - smoothstep(3.2, 4.4, c4));",
+  "    float hit = smoothstep(2.82, 2.95, c4) * (1.0 - smoothstep(3.3, 5.0, c4));",
+  "    if (aTag < 2.5) {",
+  "      d.xy = (p.xy - fc) * 0.12 * hit; d.z = -p.z * 0.7 * hit; d.y += sin(T * 1.6) * 0.6 * (1.0 - hit) - 6.0 * hit;",
+  "      if (aTag > 0.9) d.y += sin(T * 14.0) * 1.6 * (aTag - 1.0) * (1.0 - hit);",
+  "    } else {",
+  "      float a4 = land * 0.98; vec2 q4 = p.xy - vec2(26.0, -22.0);",
+  "      d.xy = vec2(q4.x * cos(a4) - q4.y * sin(a4), q4.x * sin(a4) + q4.y * cos(a4)) - q4; d.z = land * 5.0;",
+  "    }",
   "  }",
   /* Calmpost: the sapling sways, bubbles rise, sensors pulse */
   "  else if (uMode < 5.5) {",
