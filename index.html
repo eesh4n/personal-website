@@ -151,9 +151,6 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 .did li:first-child { border-top: 1px solid var(--line); }
 .did strong { font-family: var(--f-serif); font-weight: 400; font-size: 23px; line-height: 1.05; color: var(--c); transition: color .5s; }
 .did span { color: var(--soft); font-size: 14px; line-height: 1.55; }
-.impact { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.impact li { position: relative; padding-left: 26px; color: var(--soft); font-size: 14.5px; line-height: 1.55; }
-.impact li::before { content: "↗"; position: absolute; left: 0; top: 0; color: var(--c); font-size: 13px; transition: color .5s; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tags span { font-family: var(--f-mono); font-size: 10.5px; color: #a49d93; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
 .note { margin: 0; font-size: 13px; color: var(--muted); font-style: italic; }
@@ -334,7 +331,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; color: v
 </div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Project recording"></div>
 <div class="grain" aria-hidden="true"></div>
-<div class="loading" id="loading">gathering particles…</div>
+<div class="loading" id="loading">loading…</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -363,82 +360,68 @@ var TILES = [
 var ITEMS = [
   { key: "me", group: null, label: "Me", kicker: "About", date: "", color: "#e3bc72",
     title: "Eeshan Agarwal",
-    pitch: "From circuits to code, I build things that *actually work*.",
+    pitch: "First-year at Western. I mostly write software, and right now I'm trying to build a robotic arm.",
     about: true },
 
   { key: "odte", group: "Experience", label: "0DTE Options", kicker: "Experience", date: "2026 – now", color: "#b9a2ff",
     title: "0DTE Options Strategy", role: "Algorithmic Trading Developer",
-    pitch: "Building a same-day QQQ options strategy with a trader who manages a *$200K portfolio*.",
+    pitch: "I'm building a same-day QQQ options strategy with a trader who manages a *$200K portfolio*.",
     stats: [["$200K", "portfolio"], ["QQQ", "0DTE options"], ["Daily", "chain snapshots"]],
-    problem: "Same-day options move fast. You can't trust a strategy on them without clean, complete chain data, and nobody hands you that.",
-    how: [["Pipeline", "A WebSocket feed against the IBKR API captures the full QQQ options chain every trading day and writes it to a growing history."],
-          ["Backtests", "The strategy's rules run across that history to measure risk and reward under real same-day conditions."],
-          ["Partner", "Designed and validated alongside a trader who will run it on a real $200K portfolio."]],
-    impact: ["Every rule gets tested on real chain data before a dollar of the $200K is at risk.",
-             "Turns a trading idea into something measurable: how often it wins, how much it gives back, and when it breaks."],
+    problem: "You can't backtest a same-day options strategy without a history of the full options chain. We didn't have one, so I started recording it.",
+    how: [["Data", "A Python script connects to the IBKR API over WebSocket and saves the full QQQ chain every trading day."],
+          ["Backtests", "I'm writing backtests on that history to see how often the strategy wins, how much it gives back, and when it breaks."],
+          ["Going live", "Nothing trades real money until the backtests hold up. If they do, it runs on the real portfolio."]],
     tags: ["Python", "IBKR API", "WebSocket", "Pandas"],
     grad: "linear-gradient(135deg, #2a1650, #7a4fc4 55%, #e3bc72)" },
 
   { key: "sentiment", group: "Projects", label: "Sentiment Desk", kicker: "Project", date: "2026 – now", color: "#4fe0a0",
     title: "Sentiment Desk",
-    pitch: "An LLM reads Reddit's finance subs every morning and hands you *the real arguments*.",
+    pitch: "Reads 11 finance subreddits every day and pulls out the posts that make an argument about a stock.",
     stats: [["1,200+", "theses extracted"], ["100+", "posts a day"], ["11", "subreddits"]],
     actions: [["Open the dashboard", "reddit-thesis-dashboard.vercel.app", "https://reddit-thesis-dashboard.vercel.app"], ["View the code", "github.com/eesh4n", "https://github.com/eesh4n/reddit-thesis-dashboard"]],
-    problem: "The real investment arguments on Reddit are buried under memes, trade diaries, and P&L screenshots.",
-    how: [["Scrape", "A scheduled Python worker pulls 100+ fresh posts a day from r/wallstreetbets, r/stocks, r/investing, and eight more."],
-          ["Extract", "Gemini reads them in batches and keeps only real theses, as ticker, reasoning, sentiment, and confidence."],
-          ["Stamp", "Each thesis is saved with the stock's price at that moment, from Yahoo Finance's chart data."],
-          ["Serve", "A Next.js dashboard on PostgreSQL ranks it all with an age- and confidence-weighted sentiment score."]],
-    impact: ["Replaces a morning of scrolling 11 subreddits with one ranked briefing.",
-             "Every call is price-stamped, so Reddit's theses can be graded against what the stock actually did.",
-             "Holdings and watchlist alerts flag bearish spikes on the tickers you own."],
+    problem: "Some people on r/wallstreetbets do real research. It's just hard to find between the memes and P&L screenshots.",
+    how: [["Scrape", "A scheduled Python worker grabs 100+ new posts a day from r/wallstreetbets, r/stocks, r/investing and eight others."],
+          ["Extract", "Gemini throws out the memes and trade diaries. For the rest it saves the ticker, the reasoning, the sentiment and a confidence score."],
+          ["Price", "Each thesis gets saved with the stock price at that moment, so I can go back later and check if Reddit was right."],
+          ["Dashboard", "Next.js and PostgreSQL. Newer and more confident theses count for more, and you get an alert if a stock you own turns bearish."]],
     tags: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Python", "Gemini API", "NextAuth", "Vercel"],
     grad: "linear-gradient(135deg, #ff8a3d, #c2185b 55%, #2a0f3d)" },
 
   { key: "rivalruns", group: "Projects", label: "RivalRuns", kicker: "Hackathon project", date: "2026", color: "#ff6f9f",
     title: "RivalRuns",
     award: { place: "2", suf: "nd", title: "Best Overall Hack", sub: "Hack the Valley Hack Days · out of 25+ teams" },
-    pitch: "A two-player runner with *no controllers*. One player dodges with their body, the other attacks with their hands.",
+    pitch: "A two-player running game with no controllers. One person dodges with their body while the other throws obstacles at them by hand.",
     actions: [["See it on Devpost", "devpost.com/software/rivalruns", "https://devpost.com/software/rivalruns"], ["View the code", "github.com/eesh4n/rivalruns", "https://github.com/eesh4n/rivalruns"]],
-    problem: "Local multiplayer always means a controller each. We wanted one player's body to be the controller, and the other's hands to build the level.",
-    how: [["Runner", "MediaPipe Pose tracks 33 body landmarks from a webcam. Hip position picks one of 3 lanes, and jump, duck, and block are read from the pose."],
-          ["Rival", "On a second laptop, MediaPipe Hands tracks 21 landmarks per hand. Reach into a grab zone, close a fist, carry it to a low, mid, or high drop zone, and release."],
-          ["Network", "The two laptops talk over one WebSocket. The runner's tracking runs in-process with the game, and the rival only sends one-way 'place this' messages, so dodges never wait on the network."],
-          ["Game", "Built in Ursina on Panda3D: chase camera, procedural skyline, coin trails, and a 2-second shield bought with 100 coins. Collisions are exact and rule-based, checked once per obstacle."]],
-    impact: ["Proves two ordinary webcams can drive a real-time competitive game, with no extra hardware.",
-             "Turns a single-player genre adversarial: your opponent designs the level while you're running it.",
-             "Judged 2nd Best Overall out of 25+ teams at Hack the Valley Hack Days."],
+    problem: "We wanted a multiplayer game you could play with just two laptops and their webcams.",
+    how: [["Runner", "MediaPipe Pose tracks 33 points on your body. Your hips pick one of three lanes, and you jump, duck and block for real."],
+          ["Rival", "The second laptop tracks the other player's hands. They close a fist to grab an obstacle, carry it to a low, mid or high spot, and let go to place it."],
+          ["Lag", "The runner's tracking runs on the same laptop as the game, so dodging never waits on the network. Only the obstacle placements go over the WebSocket."],
+          ["Game", "Made in Ursina, which runs on Panda3D. 100 coins buys you a 2-second shield."]],
     tags: ["Python", "MediaPipe Pose", "MediaPipe Hands", "WebSocket", "Ursina", "Panda3D"],
     grad: "linear-gradient(135deg, #6b5bff, #ff5fa2 60%, #1a1240)" },
 
   { key: "cardiq", group: "Projects", label: "CardIQ", kicker: "Project", date: "2026", color: "#ffb35c",
     title: "CardIQ",
-    pitch: "Finds the Canadian credit card that *actually pays you back*, based on how you really spend.",
+    pitch: "Tells you which Canadian credit card pays you the most for the way you spend.",
     stats: [["30+", "cards scored"], ["7", "spending categories"], ["Top 3", "picks per person"]],
     actions: [["Try it live", "cardiq.fly.dev", "https://cardiq.fly.dev"], ["View the code", "github.com/eesh4n/cc_optimizer", "https://github.com/eesh4n/cc_optimizer"]],
-    problem: "Canadian card comparison sites are mostly affiliate-driven, and none of them model how you actually spend.",
-    how: [["Filter", "Cards you can't get are removed first: credit score, income, annual fee cap, card network, and required insurance."],
-          ["Earn", "Rewards are calculated across 7 categories, with per-category and total spend caps honoured."],
-          ["Value", "Points are valued high or low depending on whether your top categories match each program's best redemptions."],
-          ["Rank", "Fees, interest, and foreign transaction fees come off, perks are priced in, and the top 3 come back with a plain-English reason."]],
-    impact: ["No affiliate ranking: cards are ordered only by what they're worth to you.",
-             "Shows the answer in dollars per month, so the choice is concrete instead of a points puzzle.",
-             "Free and live for anyone in Canada, no sign-up."],
+    problem: "Most Canadian card comparison sites make their money from affiliate links. CardIQ has none, so nobody pays to rank higher.",
+    how: [["Filter", "It drops the cards you can't get or don't want, based on credit score, income, annual fee, card network and insurance."],
+          ["Rewards", "It works out what you'd earn across 7 spending categories, including the caps most cards have."],
+          ["Points", "Points are worth more or less depending on whether you'd use the program's best redemptions."],
+          ["Top 3", "It subtracts fees and interest, adds the perks, and shows your top 3 in dollars per month. Free, no sign-up."]],
     tags: ["Python", "Django", "PostgreSQL", "Gunicorn", "WhiteNoise", "Cloudflare R2", "Sentry", "Docker", "Fly.io"],
     grad: "linear-gradient(135deg, #7ff0e0, #f4e7ff 55%, #ffd1e8)" },
 
   { key: "calmpost", group: "Projects", label: "Calmpost", kicker: "Hackathon project", date: "2026", color: "#9be070",
     title: "Calmpost",
     award: { place: "2", suf: "nd", title: "Best Hack, UofT School of Cities track", sub: "Hack the Valley 11" },
-    pitch: "A smart compost bin and app that *see what you throw away*, and tell you whether your compost is actually working.",
-    problem: "Composting fails quietly. The wrong things go in, and nobody knows the bin is off until it smells.",
-    how: [["Sensors", "An Arduino array reads temperature, moisture, and CO₂ inside the bin and streams it to the app as a live chart."],
-          ["Vision", "When something's dropped in, a motion-triggered Python service grabs a webcam frame and Gemini identifies the item."],
-          ["App", "A Flutter app (Riverpod) marks every drop on the sensor chart, so you can see exactly what went in and how the bin reacted."],
-          ["Habits", "A rewards inbox and a guided onboarding flow make composting well feel like a streak, not a chore."]],
-    impact: ["Catches contamination like plastic at the moment it goes in, before it ruins a batch.",
-             "Makes an invisible process visible: heat, moisture, and CO₂ show whether the pile is really breaking down.",
-             "Built for the School of Cities track, around one goal: less household food waste going to landfill."],
+    pitch: "A compost bin that checks what you throw in, and an app that shows how the pile is doing.",
+    problem: "If you put the wrong thing in your compost, you usually find out when it starts to smell.",
+    how: [["Sensors", "An Arduino reads temperature, moisture and CO₂ inside the bin and sends it to a live chart in the app."],
+          ["Camera", "When something drops in, a webcam takes a picture and Gemini says what it is. That's how it catches things like plastic."],
+          ["App", "Built in Flutter. Every drop gets marked on the sensor chart, so you can see what went in and what the bin did after."],
+          ["Rewards", "You earn rewards for composting. There's also a five-page tutorial for people who've never done it."]],
     tags: ["Arduino", "C++", "Python", "Gemini API", "Flutter", "Riverpod"],
     actions: [["See it on Devpost", "devpost.com/software/calmpost-v2hqgr", "https://devpost.com/software/calmpost-v2hqgr"]],
     grad: "linear-gradient(135deg, #2f6b3a, #9be070 55%, #f2e6b8)" },
@@ -449,7 +432,7 @@ var ITEMS = [
 
   { key: "contact", group: null, label: "Contact", kicker: "Contact", date: "", color: "#e3bc72",
     title: "Say hi",
-    pitch: "I'm looking for *summer 2027* internships in software, quant, and fintech. The fastest way to reach me is email.",
+    pitch: "I'm looking for a *summer 2027* internship in software, quant or fintech. Email is best.",
     contact: true }
 ];
 var BY = {}; ITEMS.forEach(function (it) { BY[it.key] = it; });
@@ -477,11 +460,10 @@ var groupsEl = document.getElementById("groups"), buttons = {};
 
 /* ================= panel ================= */
 var panel = document.getElementById("panel"), modal = document.getElementById("modal");
-var REC_CAP = {odte: 'How the pipeline works. Results stay private.', sentiment: 'Real extracted theses, recorded on a local run.', rivalruns: 'The real game in its keyboard demo mode, with scripted obstacles.', cardiq: 'The real scoring engine with a sample spending profile.', calmpost: "Screens from the team's app."};
-function recCard(it, controls) {
-  var motion = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var REC_CAP = {odte: 'How the data pipeline works. I\'m keeping the results private.', sentiment: 'Real theses, recorded on my laptop.', rivalruns: 'The real game, but in keyboard demo mode with scripted obstacles.', cardiq: 'The real scoring, with a made-up spending profile.', calmpost: "Screens from our app."};
+function recCard(it) {
   return '<div class="rec-frame" style="--grad:' + it.grad + '"><div class="win"><div class="win-bar"><i></i><i></i><i></i></div>' +
-    '<video class="win-video" src="assets/rec/' + it.key + '.mp4" muted loop playsinline preload="metadata"' + (motion ? ' autoplay' : '') + (controls || !motion ? ' controls' : '') + ' aria-label="' + esc(it.title) + ' recording"></video></div></div>';
+    '<video class="win-video" src="assets/rec/' + it.key + '.mp4" muted loop autoplay playsinline disablepictureinpicture disableremoteplayback preload="auto" tabindex="-1" style="pointer-events:none" aria-label="' + esc(it.title) + ' recording"></video></div></div>';
 }
 function tiles() {
   return '<div class="linkgrid">' + TILES.map(function (t) { return '<a class="tile" style="--b:' + t[4] + ';--on:' + t[5] + '" href="' + esc(t[2]) + '" target="_blank" rel="noopener"><span class="tile-ico">' + ICON[t[3]] + '</span><span><b>' + esc(t[0]) + '</b><small>' + esc(t[1]) + '</small></span><i>↗</i></a>'; }).join("") + '</div>';
@@ -490,9 +472,9 @@ function emailRow() { return '<a class="email" href="mailto:' + EMAIL + '"><span
 function aboutBody() {
   return '<dl class="rows">' +
     '<dt>Studying</dt><dd><div class="uni"><div class="uni-logos"><a href="' + UWO + '" target="_blank" rel="noopener" aria-label="Western University website"><img src="assets/western-crop.png" alt="Western University"></a><a href="' + IVEY + '" target="_blank" rel="noopener" aria-label="Ivey Business School website"><img src="assets/ivey.png" alt="Ivey Business School"></a></div><div>engineering + <a class="inlink" href="' + IVEY + '" target="_blank" rel="noopener">ivey hba</a> @ <a class="inlink" href="' + UWO + '" target="_blank" rel="noopener">western university</a></div></div></dd>' +
-    '<dt>Seeking</dt><dd><span class="dot"></span>Summer 2027 internships<small>Software, quant, and fintech</small></dd>' +
-    '<dt>Building</dt><dd>A robotic arm<small>My current hardware project</small></dd>' +
-    '<dt>Posting</dt><dd>Documenting the build on <a class="inlink" href="' + IG + '" target="_blank" rel="noopener">Instagram<i>↗</i></a> and <a class="inlink" href="' + LI + '" target="_blank" rel="noopener">LinkedIn<i>↗</i></a><small>What I\'m making, while growing my personal brand</small></dd>' +
+    '<dt>Looking for</dt><dd><span class="dot"></span>A summer 2027 internship<small>Software, quant or fintech</small></dd>' +
+    '<dt>Building</dt><dd>A robotic arm</dd>' +
+    '<dt>Posting</dt><dd>My builds, on <a class="inlink" href="' + IG + '" target="_blank" rel="noopener">Instagram<i>↗</i></a> and <a class="inlink" href="' + LI + '" target="_blank" rel="noopener">LinkedIn<i>↗</i></a></dd>' +
     '</dl>' + tiles() + emailRow();
 }
 function render(it) {
@@ -505,9 +487,8 @@ function render(it) {
   if (it.award) h += '<div class="award"><div class="award-place">' + it.award.place + '<sup>' + it.award.suf + '</sup></div><div><b>' + esc(it.award.title) + '</b><span>' + esc(it.award.sub) + '</span></div></div>';
   if (it.stats) h += '<div class="stats' + (it.stats.length === 1 ? ' one' : '') + '" style="--k:' + it.stats.length + '">' + it.stats.map(function (s) { return '<div class="stat"><strong data-count="' + esc(s[0]) + '">' + esc(s[0]) + '</strong><span>' + esc(s[1]) + '</span></div>'; }).join("") + '</div>';
   if (it.actions) h += '<div class="actions">' + it.actions.map(function (a, i) { return '<a class="act' + (i ? '' : ' primary') + '" href="' + esc(a[2]) + '" target="_blank" rel="noopener"><span><b>' + esc(a[0]) + '</b><small>' + esc(a[1]) + '</small></span><span class="ring">↗</span></a>'; }).join("") + '</div>';
-  if (it.problem) h += '<p class="label">The problem</p><p class="problem">' + esc(it.problem) + '</p>';
+  if (it.problem) h += '<p class="label">Why</p><p class="problem">' + esc(it.problem) + '</p>';
   if (it.how) h += '<p class="label">How it works</p><ul class="did">' + it.how.map(function (d) { return '<li><strong>' + esc(d[0]) + '</strong><span>' + esc(d[1]) + '</span></li>'; }).join("") + '</ul>';
-  if (it.impact) h += '<p class="label">Impact</p><ul class="impact">' + it.impact.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join("") + '</ul>';
   if (it.grad) h += '<button class="rec" type="button" data-expand>' + recCard(it) + '<div class="rec-meta"><span>' + esc(REC_CAP[it.key]) + '</span><em>Expand ↗</em></div></button>';
   if (it.tags) h += '<p class="label">Built with</p><div class="tags">' + it.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join("") + '</div>';
   if (it.note) h += '<p class="note">' + esc(it.note) + '</p>';
@@ -532,7 +513,7 @@ function countUp() {
 var lastFocus = null;
 function openModal(it) {
   lastFocus = document.activeElement;
-  modal.innerHTML = '<div class="modal-card"><div class="modal-top"><span>' + esc(it.title) + '</span><button class="copy" type="button" data-close>Close</button></div>' + recCard(it, true) +
+  modal.innerHTML = '<div class="modal-card"><div class="modal-top"><span>' + esc(it.title) + '</span><button class="copy" type="button" data-close>Close</button></div>' + recCard(it) +
     '<div class="rec-meta"><span>' + esc(REC_CAP[it.key]) + '</span></div></div>';
   modal.hidden = false;
   var c = modal.querySelector("[data-close]"); c.addEventListener("click", closeModal); c.focus();
